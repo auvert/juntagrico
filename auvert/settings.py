@@ -98,9 +98,11 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'juntagrico.middleware.RequirePasswordChangeMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'impersonate.middleware.ImpersonateMiddleware',
     'django.contrib.sites.middleware.CurrentSiteMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'axes.middleware.AxesMiddleware',
 ]
 
@@ -175,10 +177,22 @@ SITE_ID = 1
 AUTHENTICATION_BACKENDS = (
     'axes.backends.AxesStandaloneBackend',
     'juntagrico.util.auth.AuthenticateWithEmail',
-    'django.contrib.auth.backends.ModelBackend'
 )
 
 LOGIN_REDIRECT_URL = "/"
+
+# sicheres Passwort für Mitarbeiter:innen und Administrator:innen erzwingen
+AUTH_PASSWORD_VALIDATORS = [{
+    'NAME': 'juntagrico.password_validation.StaffOnlyPasswordValidator',
+    'OPTIONS': {
+        'validators': defaults.password_validators,
+    },
+}]
+
+# Cookies nur über https senden (lokal mit DEBUG auch über http)
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # axes Settings (Brute-Force-Schutz: IP nach 3 fehlgeschlagenen Logins für 30 Minuten sperren)
