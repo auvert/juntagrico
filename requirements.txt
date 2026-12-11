@@ -1,4 +1,2 @@
-juntagrico~=2.0.10
-gunicorn==23.0.0
-psycopg>=3.1.8
+juntagrico~=2.0.15
 django-axes[ipware]~=8.3.1
