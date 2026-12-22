@@ -1,3 +1,3 @@
-juntagrico~=2.0.15
+juntagrico~=2.0.16
 juntagrico-billing~=2.0.1
 django-axes[ipware]~=8.3.1
