@@ -1,2 +1,2 @@
-juntagrico~=2.0.15
+juntagrico~=2.0.16
 django-axes[ipware]~=8.3.1
