@@ -1,30 +1,14 @@
-{% load juntagrico.common %}
+{% extends "juntagrico/subscription/create/summary/snippets/part.html" %}
 {% load i18n %}
-{% load juntagrico.config %}
+{% load juntagrico.common %}
 
-<strong>{{ amount }}</strong>&times; {{ type.name }}
-{% if type.has_periods %}
-    {% for period in type.periods.all %}
-        <br/>
-        {{ period.start_day }}.{{ period.start_month }}. - {{ period.end_day }}.{{ period.end_month }}.
-        {{ period.price|price }}
-    {% endfor %}
-{% else %}
-    <strong>
-    {% if type.trial_days %}
-        {%blocktrans trimmed with tp=type.price|price %}
-         à {{ tp }}.
-        {%endblocktrans%}
-    {% elif type.is_extra %}
-        {# auVert: full copy of juntagrico 2.0.10; extras are priced per delivery #}
-        {%blocktrans trimmed with tp=type.price|price %}
-         à {{ tp }} pro Lieferung.
-        {%endblocktrans%}
+{# auVert prices extra subscriptions per delivery, not per year #}
+{% block regular_price %}
+    {% if type.is_extra %}
+        {% blocktrans trimmed with tp=type.price|price %}
+            à {{ tp }} pro Lieferung.
+        {% endblocktrans %}
     {% else %}
-        {%blocktrans trimmed with tp=type.price|price %}
-         à {{ tp }}/Jahr.
-        {%endblocktrans%}
+        {{ block.super }}
     {% endif %}
-    </strong>
-    {{ type.min_duration_info }}
-{% endif %}
+{% endblock %}

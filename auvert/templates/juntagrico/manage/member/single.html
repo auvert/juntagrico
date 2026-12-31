@@ -1,0 +1,10 @@
+{% extends "juntagrico/manage/member/single.html" %}
+{% load juntagrico.config %}
+
+{# juntagrico 2.1.3 shows this card even if MEMBERSHIP is disabled and then fails, because its admin link does not exist #}
+{% block membership %}
+    {% config "enable_membership" as c_enable_membership %}
+    {% if c_enable_membership %}
+        {{ block.super }}
+    {% endif %}
+{% endblock %}

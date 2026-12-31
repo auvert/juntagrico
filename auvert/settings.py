@@ -256,6 +256,10 @@ SHARE_PRICE = "150"
 REQUIRED_SHARES = 0
 ENABLE_SHARES = False
 REQUIRE_SUBSCRIPTION = True
+# Mitgliedschaften (neu in juntagrico 2.1) werden nicht separat verwaltet
+MEMBERSHIP = {'enable': False}
+# keine automatischen E-Mails an Mitglieder bei (De-)Aktivierung von Abos (neu in juntagrico 2.1)
+DISABLE_NOTIFICATIONS = ['subscription_activated', 'subscription_deactivated']
 BYLAWS = "https://auvert.ch/wp-content/uploads/2022/05/20220214_Statuten-Genossenschaft-auVert.pdf"
 BUSINESS_REGULATIONS = "https://auvert.ch/wp-content/uploads/2024/08/2024_Betriebsreglement-auVert.pdf"
 
